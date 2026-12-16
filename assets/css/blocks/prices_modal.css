@@ -1,0 +1,145 @@
+/*------------------
+    Prices modal
+------------------*/
+.prices_modal
+{
+    .tables
+    {
+        display: flex;
+        align-content: flex-start;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: var(--block_padding_s);
+
+        margin-top: var(--block_padding_s);
+    }
+
+
+    table
+    {
+        width: calc(50% - var(--block_padding_s));
+
+        font-size: var(--font_size_15);
+
+        table-layout: fixed;
+        border-spacing: 0;
+        border-collapse: separate;
+    }
+
+
+    thead
+    {
+        th
+        {
+            width: 82px;
+            padding-block: var(--inner_gap_14);
+
+            font-size: var(--font_size_13);
+            font-weight: 500;
+
+            text-align: right;
+            white-space: nowrap;
+
+            color: var(--grey_color);
+            background: var(--bg_light_grey);
+
+
+            &:first-child
+            {
+                width: auto;
+                padding-left: var(--inner_gap_s);
+
+                text-align: left;
+
+                border-radius: var(--border_radius_14) 0 0 var(--border_radius_14);
+            }
+
+
+            &:last-child
+            {
+                width: 100px;
+                padding-right: var(--inner_gap_s);
+
+                color: var(--primary_color);
+                border-radius: 0 var(--border_radius_14) var(--border_radius_14) 0;
+            }
+        }
+    }
+
+
+    tbody
+    {
+        th
+        {
+            padding-block: var(--inner_gap_l) var(--inner_gap_14);
+
+            font-size: var(--font_size_17);
+            font-weight: 600;
+
+            text-align: left;
+        }
+
+
+        td
+        {
+            padding-block: 7px;
+
+            font-weight: 500;
+
+            text-align: right;
+            white-space: nowrap;
+
+            border-bottom: 1px solid var(--border_color);
+
+
+            &:first-child
+            {
+                padding-left: var(--inner_gap_s);
+
+                font-weight: 400;
+
+                text-align: left;
+                white-space: normal;
+
+                color: rgba(27, 33, 48, .88);
+            }
+
+
+            &:last-child
+            {
+                padding-right: var(--inner_gap_s);
+
+                font-weight: 600;
+
+                color: var(--primary_color);
+            }
+        }
+
+
+        tr
+        {
+            &:last-child
+            {
+                td
+                {
+                    border-bottom: none;
+                }
+            }
+        }
+    }
+
+
+    .note
+    {
+        margin-top: var(--inner_gap_l);
+        padding-block: 18px;
+        padding-inline: var(--inner_gap);
+
+        font-size: var(--font_size_15);
+
+        color: var(--text_color);
+        border-radius: var(--border_radius_s);
+        background: var(--bg_light_grey);
+    }
+}

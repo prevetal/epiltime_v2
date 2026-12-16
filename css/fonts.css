@@ -1,0 +1,34 @@
+/*-----------
+    Fonts
+-----------*/
+@font-face
+{
+    font-family: 'Wix Madefor Display';
+    font-weight: normal;
+    font-style: normal;
+
+    font-display: swap;
+    src: url('../fonts/WixMadeforDisplay-Regular.woff2') format('woff2');
+}
+
+
+@font-face
+{
+    font-family: 'Wix Madefor Display';
+    font-weight: 500;
+    font-style: normal;
+
+    font-display: swap;
+    src: url('../fonts/WixMadeforDisplay-Medium.woff2') format('woff2');
+}
+
+
+@font-face
+{
+    font-family: 'Wix Madefor Display';
+    font-weight: 600;
+    font-style: normal;
+
+    font-display: swap;
+    src: url('../fonts/WixMadeforDisplay-SemiBold.woff2') format('woff2');
+}

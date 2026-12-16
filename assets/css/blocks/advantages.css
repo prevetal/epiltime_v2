@@ -1,0 +1,149 @@
+/*----------------
+    Advantages
+----------------*/
+.advantages
+{
+    .block_head
+    {
+        width: 760px;
+        max-width: 100%;
+    }
+
+
+    .data
+    {
+        display: flex;
+        align-content: flex-start;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: var(--block_padding_l);
+    }
+
+
+    .image_wrap
+    {
+        position: relative;
+
+        flex-shrink: 0;
+
+        width: 600px;
+        max-width: 100%;
+
+
+        .image
+        {
+            display: block;
+
+            border-radius: var(--border_radius_l);
+
+            aspect-ratio: 600 / 454;
+        }
+    }
+
+
+    .info
+    {
+        position: absolute;
+        z-index: 3;
+        bottom: var(--inner_gap);
+        inset-inline: var(--inner_gap);
+
+        display: flex;
+
+        padding-block: var(--inner_gap_22);
+        padding-inline: var(--inner_gap_xxs) var(--inner_gap_s);
+
+        border-radius: var(--border_radius);
+        background: rgba(255, 255, 255, .9);
+
+
+        .item
+        {
+            flex: 1;
+
+            padding-block: 4px;
+            padding-left: var(--inner_gap_14);
+
+            white-space: nowrap;
+
+
+            & + .item
+            {
+                border-left: 1px solid var(--border_color);
+            }
+        }
+
+
+        .value
+        {
+            font-size: var(--font_size_l);
+            font-weight: 600;
+            letter-spacing: -.4px;
+        }
+
+
+        .label
+        {
+            margin-top: 5px;
+
+            font-size: var(--font_size_xs);
+
+            color: var(--grey_color);
+        }
+    }
+
+
+    .grid_row
+    {
+        flex: 1;
+
+        --items_per_line: 2;
+        --gap_x: var(--inner_gap_l);
+        --gap_y: var(--inner_gap_l);
+
+
+        .item
+        {
+            position: relative;
+
+            padding-top: var(--inner_gap);
+
+
+            &::before
+            {
+                position: absolute;
+                top: 0;
+                left: 0;
+
+                display: block;
+
+                width: 28px;
+                height: 3px;
+
+                content: '';
+
+                border-radius: 2px;
+                background: var(--primary_color);
+            }
+        }
+
+
+        .title
+        {
+            font-size: var(--font_size_xl);
+            font-weight: 600;
+            line-height: 120%;
+        }
+
+
+        .desc
+        {
+            margin-top: var(--inner_gap_10);
+
+            font-size: var(--font_size_15);
+            line-height: 150%;
+
+            color: var(--text_color);
+        }
+    }
+}

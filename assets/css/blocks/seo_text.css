@@ -1,0 +1,137 @@
+/*--------------
+    SEO text
+--------------*/
+.seo_text
+{
+    .text_block
+    {
+        position: relative;
+
+        overflow: hidden;
+
+        height: 330px;
+
+        line-height: 160%;
+
+        color: var(--text_color);
+
+
+        &::after
+        {
+            position: absolute;
+            bottom: 0;
+            inset-inline: 0;
+
+            display: block;
+
+            height: 84px;
+
+            content: '';
+            transition: opacity .3s linear;
+            pointer-events: none;
+
+            background: linear-gradient(180deg, rgba(238, 240, 245, .2) 0%, var(--bg_grey) 100%);
+        }
+
+
+        .grid_row
+        {
+            --items_per_line: 2;
+            --gap_x: var(--block_padding);
+
+
+            p + p
+            {
+                margin-top: var(--inner_gap);
+            }
+
+
+            & + h3
+            {
+                margin-top: var(--block_padding_s);
+            }
+        }
+
+
+        &.active
+        {
+            height: auto;
+
+
+            &::after
+            {
+                opacity: 0;
+            }
+        }
+    }
+
+
+    .spoiler_btn
+    {
+        display: flex;
+        align-content: center;
+        align-items: center;
+        gap: var(--inner_gap_10);
+
+        height: 52px;
+        margin-top: var(--inner_gap_s);
+        padding-inline: var(--inner_gap_l);
+
+        font-size: var(--font_size_15);
+        font-weight: 600;
+
+        transition: color .2s linear, border-color .2s linear;
+
+        border: 1px solid var(--border_color_strong);
+        border-radius: var(--border_radius_max);
+        background: var(--bg_light);
+
+
+        span + span
+        {
+            display: none;
+        }
+
+
+        .icon
+        {
+            display: block;
+
+            width: 12px;
+            height: 7px;
+
+            transition: transform .3s ease;
+        }
+
+
+        @media (hover: hover) and (pointer: fine)
+        {
+            &:hover
+            {
+                color: var(--primary_color);
+                border-color: var(--primary_color);
+            }
+        }
+
+
+        &.active
+        {
+            span
+            {
+                display: none;
+
+
+                & + span
+                {
+                    display: block;
+                }
+            }
+
+
+            .icon
+            {
+                transform: rotate(180deg);
+            }
+        }
+    }
+}

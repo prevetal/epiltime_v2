@@ -1,0 +1,92 @@
+/*---------------
+    Complexes
+---------------*/
+.complexes
+{
+    .grid_row
+    {
+        --items_per_line: 2;
+    }
+
+
+    .item
+    {
+        display: flex;
+        align-content: stretch;
+        align-items: stretch;
+        justify-content: space-between;
+        gap: var(--inner_gap_l);
+
+        padding-block: var(--inner_gap_xs);
+        padding-inline: var(--block_padding_s) var(--inner_gap_xs);
+
+        border-radius: var(--border_radius_l);
+        background: var(--bg_light);
+        box-shadow: var(--box_shadow);
+
+
+        .info
+        {
+            display: flex;
+            align-items: flex-start;
+            flex: 1;
+            flex-direction: column;
+
+            padding-block: var(--inner_gap);
+        }
+
+
+        .title
+        {
+            font-size: var(--font_size_xxl);
+            font-weight: 600;
+            line-height: 120%;
+        }
+
+
+        .price
+        {
+            margin-block: var(--inner_gap_s);
+
+            font-size: var(--font_size_title_44);
+            font-weight: 600;
+            line-height: 100%;
+            letter-spacing: -2px;
+
+            white-space: nowrap;
+        }
+
+
+        .order_btn
+        {
+            margin-top: auto;
+        }
+
+
+        .image
+        {
+            display: block;
+            flex-shrink: 0;
+
+            width: 268px;
+
+            border-radius: var(--border_radius);
+
+            aspect-ratio: 268 / 256;
+        }
+
+
+        &.blue
+        {
+            color: var(--light_color);
+            background: var(--bg_gradient_blue);
+        }
+
+
+        &.dark
+        {
+            color: var(--light_color);
+            background: var(--bg_gradient_dark);
+        }
+    }
+}

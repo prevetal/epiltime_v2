@@ -1,0 +1,159 @@
+/*------------
+    Prices
+------------*/
+.prices
+{
+    .item
+    {
+        padding-block: var(--block_padding_s);
+        padding-inline: var(--block_padding_s);
+
+        border-radius: var(--border_radius_l);
+        background: var(--bg_light_grey);
+
+
+        .head
+        {
+            display: flex;
+            align-content: flex-start;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: var(--inner_gap_xs);
+        }
+
+
+        .title
+        {
+            font-size: var(--font_size_title_xxs);
+            font-weight: 600;
+            letter-spacing: -1px;
+        }
+
+
+        .desc
+        {
+            margin-top: 4px;
+
+            font-size: var(--font_size_s);
+
+            color: var(--grey_color);
+        }
+
+
+        .discount
+        {
+            flex-shrink: 0;
+
+            padding-block: var(--inner_gap_xxs);
+            padding-inline: var(--inner_gap_14);
+
+            font-size: var(--font_size_s);
+            font-weight: 600;
+
+            color: var(--primary_color);
+            border-radius: var(--border_radius_max);
+            background: rgba(227, 39, 74, .1);
+        }
+
+
+        .list
+        {
+            margin-top: var(--block_padding);
+        }
+
+
+        .line
+        {
+            display: flex;
+            align-content: flex-start;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: var(--inner_gap_s);
+
+
+            & + .line
+            {
+                margin-top: var(--inner_gap_xs);
+                padding-top: var(--inner_gap_xs);
+
+                border-top: 1px solid var(--border_color);
+            }
+        }
+
+
+        .service
+        {
+            color: rgba(27, 33, 48, .85);
+        }
+
+
+        .price
+        {
+            font-weight: 600;
+
+            white-space: nowrap;
+        }
+
+
+        &.dark
+        {
+            color: var(--light_color);
+            background: var(--bg_gradient_dark);
+
+
+            .desc
+            {
+                color: rgba(255, 255, 255, .6);
+            }
+
+
+            .discount
+            {
+                color: var(--light_color);
+                background: var(--primary_color);
+            }
+
+
+            .line
+            {
+                border-color: var(--border_color_light);
+            }
+
+
+            .service
+            {
+                color: rgba(255, 255, 255, .78);
+            }
+        }
+    }
+
+
+    .btn
+    {
+        display: block;
+
+        max-width: 100%;
+        height: 60px;
+        margin-inline: auto;
+        margin-top: var(--block_padding);
+        padding-inline: 35px;
+
+        font-size: var(--font_size_17);
+        font-weight: 600;
+
+        transition: color .2s linear, border-color .2s linear;
+
+        border: 1px solid var(--border_color_strong);
+        border-radius: var(--border_radius_max);
+
+
+        @media (hover: hover) and (pointer: fine)
+        {
+            &:hover
+            {
+                color: var(--primary_color);
+                border-color: var(--primary_color);
+            }
+        }
+    }
+}

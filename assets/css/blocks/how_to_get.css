@@ -1,0 +1,238 @@
+/*----------------
+    How to get
+----------------*/
+.how_to_get
+{
+    .data_wrap
+    {
+        position: relative;
+
+        overflow: hidden;
+
+        border-radius: var(--border_radius_l);
+    }
+
+
+    .map
+    {
+        width: 100%;
+        height: 600px;
+
+        background: var(--bg_light_grey);
+    }
+
+
+    .retry_btn
+    {
+        position: absolute;
+        top: 50%;
+        right: var(--block_padding);
+
+        transform: translateY(-50%);
+
+        color: var(--primary_color);
+    }
+
+
+    .map_marker
+    {
+        position: absolute;
+        top: 0;
+        left: 0;
+
+
+        .icon
+        {
+            position: absolute;
+            top: -59px;
+            left: -33px;
+
+            display: block;
+
+            width: 65px;
+            max-width: none;
+        }
+
+
+        .text
+        {
+            position: absolute;
+            top: -56px;
+            left: var(--inner_gap_xl);
+
+            padding-block: var(--inner_gap_xxs);
+            padding-inline: var(--inner_gap_14);
+
+            white-space: nowrap;
+
+            border-radius: var(--border_radius_14);
+            background: var(--bg_light);
+            box-shadow: 0 6px 16px rgba(58, 69, 102, .16);
+        }
+
+
+        .title
+        {
+            font-size: var(--font_size_15);
+            font-weight: 600;
+        }
+
+
+        .desc
+        {
+            margin-top: 2px;
+
+            font-size: var(--font_size_13);
+
+            color: var(--grey_color);
+        }
+    }
+
+
+    .info
+    {
+        position: absolute;
+        z-index: 3;
+        left: var(--inner_gap_l);
+        inset-block: var(--inner_gap_l);
+
+        display: flex;
+        flex-direction: column;
+
+        width: 420px;
+        max-width: calc(100% - var(--inner_gap_l) * 2);
+        padding: var(--inner_gap_xl);
+
+        border-radius: var(--border_radius_28);
+        background: var(--bg_light);
+        box-shadow: 0 12px 32px rgba(58, 69, 102, .14);
+
+
+        .address,
+        .item
+        {
+            display: flex;
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+
+        .address
+        {
+            color: var(--grey_color);
+
+
+            .label
+            {
+                font-size: var(--font_size_s);
+            }
+
+
+            .value
+            {
+                font-size: var(--font_size_title_xs);
+                font-weight: 600;
+                letter-spacing: -1px;
+
+                color: var(--dark_color);
+            }
+
+
+            .city
+            {
+                font-size: var(--font_size_15);
+            }
+        }
+
+
+        .items
+        {
+            margin-top: var(--inner_gap_22);
+        }
+
+
+        .item
+        {
+            padding-block: var(--inner_gap_15) var(--inner_gap_14);
+
+            border-top: 1px solid var(--border_color);
+
+
+            .title
+            {
+                font-weight: 500;
+
+                text-decoration: none;
+
+                color: currentColor;
+            }
+
+
+            .desc
+            {
+                font-size: var(--font_size_s);
+
+                color: var(--grey_color);
+            }
+        }
+
+
+        .images
+        {
+            display: flex;
+            gap: var(--inner_gap_xxs);
+
+            margin-top: var(--inner_gap_xxs);
+
+
+            a
+            {
+                display: block;
+                flex: 1;
+            }
+
+
+            .image
+            {
+                display: block;
+
+                border-radius: var(--border_radius_s);
+
+                aspect-ratio: 116 / 88;
+            }
+        }
+
+
+        .btn
+        {
+            display: flex;
+            align-content: center;
+            align-items: center;
+            justify-content: center;
+
+            height: 52px;
+            margin-top: auto;
+
+            font-size: var(--font_size_15);
+            font-weight: 600;
+
+            transition: color .2s linear, border-color .2s linear;
+            text-decoration: none;
+
+            color: var(--dark_color);
+            border: 1px solid var(--border_color_strong);
+            border-radius: var(--border_radius_max);
+
+
+            @media (hover: hover) and (pointer: fine)
+            {
+                &:hover
+                {
+                    color: var(--primary_color);
+                    border-color: var(--primary_color);
+                }
+            }
+        }
+    }
+}

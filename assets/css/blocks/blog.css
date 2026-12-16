@@ -1,0 +1,68 @@
+/*----------
+    Blog
+----------*/
+.blog
+{
+    .item
+    {
+        display: block;
+
+        padding: var(--inner_gap_xs);
+
+        text-decoration: none;
+
+        color: currentColor;
+        border-radius: var(--border_radius_28);
+        background: var(--bg_light_grey);
+
+
+        .image
+        {
+            display: block;
+
+            border-radius: var(--border_radius_20);
+
+            aspect-ratio: 400 / 200;
+        }
+
+
+        .info
+        {
+            padding-block: var(--inner_gap) var(--inner_gap_s);
+            padding-inline: var(--inner_gap_s);
+        }
+
+
+        .date
+        {
+            font-size: var(--font_size_s);
+
+            color: var(--grey_color);
+        }
+
+
+        .title
+        {
+            margin-top: var(--inner_gap_xxs);
+
+            font-size: var(--font_size_19);
+            font-weight: 600;
+            line-height: 130%;
+            letter-spacing: -.3px;
+
+            transition: color .2s linear;
+        }
+
+
+        @media (hover: hover) and (pointer: fine)
+        {
+            &:hover
+            {
+                .title
+                {
+                    color: var(--primary_color);
+                }
+            }
+        }
+    }
+}

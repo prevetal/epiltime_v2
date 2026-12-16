@@ -1,0 +1,196 @@
+/*-------------
+    Booking
+-------------*/
+.booking
+{
+    padding-bottom: var(--block_padding_s);
+    padding-inline: var(--inner_gap_s);
+
+    background: var(--bg_light);
+
+
+    .data_wrap
+    {
+        position: relative;
+
+        display: flex;
+        align-content: center;
+        align-items: center;
+
+        width: 100%;
+        max-width: 1408px;
+        min-height: 704px;
+        margin-inline: auto;
+        padding-inline: var(--block_padding_l);
+
+        border-radius: var(--border_radius_xl);
+        background: #cbc3e8;
+    }
+
+
+    .data
+    {
+        position: relative;
+        z-index: 3;
+
+        width: 600px;
+        max-width: 100%;
+        padding: var(--block_padding);
+
+        border-radius: var(--border_radius_l);
+        background: var(--bg_light);
+        box-shadow: var(--box_shadow_l);
+
+
+        .title
+        {
+            font-size: var(--font_size_title_44);
+            font-weight: 600;
+            line-height: 108%;
+            letter-spacing: -2px;
+
+
+            span
+            {
+                color: var(--secondary_color);
+            }
+        }
+
+
+        .desc
+        {
+            width: 500px;
+            max-width: 100%;
+            margin-top: var(--inner_gap);
+
+            font-size: var(--font_size_17);
+            line-height: 150%;
+
+            color: var(--text_color);
+        }
+
+
+        .order_btn
+        {
+            margin-top: var(--block_padding_s);
+        }
+    }
+
+
+    .messengers
+    {
+        display: flex;
+        align-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--inner_gap_10);
+
+        margin-top: 36px;
+        padding-top: var(--inner_gap_l);
+
+        font-size: var(--font_size_15);
+
+        border-top: 1px solid var(--border_color);
+
+
+        .label
+        {
+            margin-right: var(--inner_gap_22);
+
+            font-weight: 500;
+
+            color: var(--text_color);
+        }
+
+
+        .link
+        {
+            display: flex;
+            align-content: center;
+            align-items: center;
+            gap: var(--inner_gap_xxs);
+
+            height: 48px;
+            padding-inline: var(--inner_gap_14) var(--inner_gap_22);
+
+            font-weight: 600;
+
+            transition: color .2s linear;
+            text-decoration: none;
+
+            color: var(--dark_color);
+            border-radius: var(--border_radius_max);
+            background: var(--bg_light_grey);
+
+
+            @media (hover: hover) and (pointer: fine)
+            {
+                &:hover
+                {
+                    color: var(--primary_color);
+                }
+            }
+        }
+
+
+        .icon
+        {
+            display: block;
+
+            width: 26px;
+
+            aspect-ratio: 1 / 1;
+        }
+    }
+
+
+    .info
+    {
+        position: absolute;
+        z-index: 3;
+        right: var(--block_padding);
+        bottom: var(--block_padding);
+
+        width: 204px;
+        padding-block: var(--inner_gap_l) var(--block_padding_s);
+        padding-inline: var(--inner_gap_l);
+
+        white-space: nowrap;
+
+        border-radius: var(--border_radius_28);
+        background: rgba(255, 255, 255, .88);
+
+
+        .value
+        {
+            font-size: var(--font_size_title_xl);
+            font-weight: 600;
+            line-height: 100%;
+            letter-spacing: -3px;
+        }
+
+
+        .label
+        {
+            margin-top: var(--inner_gap_10);
+
+            font-size: var(--font_size_15);
+
+            color: var(--text_color);
+        }
+    }
+
+
+    .bg
+    {
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+
+        display: block;
+
+        pointer-events: none;
+
+        border-radius: inherit;
+    }
+}

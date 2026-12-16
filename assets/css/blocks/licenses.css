@@ -1,0 +1,57 @@
+/*--------------
+    Licenses
+--------------*/
+.licenses
+{
+    .cont
+    {
+        display: flex;
+        align-content: flex-start;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: var(--inner_gap_l);
+    }
+
+
+    .block_head
+    {
+        .desc
+        {
+            width: 400px;
+        }
+    }
+
+
+    .grid_row
+    {
+        flex-shrink: 0;
+
+        width: 798px;
+        max-width: 100%;
+
+        --gap_x: var(--inner_gap_15);
+        --gap_y: var(--inner_gap_15);
+    }
+
+
+    .item
+    {
+        display: block;
+
+        padding: var(--inner_gap_10);
+
+        border-radius: var(--border_radius_18);
+        background: var(--bg_light);
+        box-shadow: 0 18px 40px rgba(58, 69, 102, .25);
+
+
+        .image
+        {
+            display: block;
+
+            border-radius: var(--border_radius_10);
+
+            aspect-ratio: 236 / 347;
+        }
+    }
+}
