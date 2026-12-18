@@ -29,6 +29,8 @@
 
 		<!-- Connecting style files -->
 		<link rel="stylesheet" href="css/reset.css">
+		<link rel="stylesheet" href="css/swiper-bundle.min.css">
+		<link rel="stylesheet" href="css/swiper.css">
 		<link rel="stylesheet" href="css/fancybox.css">
 		<link rel="stylesheet" href="css/styles.css">
 		<link rel="stylesheet" href="assets/css/blocks/first_section.css">
@@ -95,6 +97,106 @@
 				</header>
 
 
+				<section class="mob_header">
+					<div class="cont">
+						<div class="logo">
+							<img src="images/logo.svg" alt="">
+						</div>
+
+						<a href="tel:+74959987181" class="phone">+7 (495) 998-71-81</a>
+
+						<button class="order_btn">Онлайн-запись</button>
+
+						<a href="tel:+74959987181" class="phone_btn">
+							<svg class="icon"><use href="images/sprite.svg#ic_phone"></use></svg>
+						</a>
+
+						<button class="mob_menu_btn" aria-label="Меню" aria-expanded="false">
+							<svg class="icon"><use href="images/sprite.svg#ic_menu"></use></svg>
+
+							<svg class="icon close"><use href="images/sprite.svg#ic_close"></use></svg>
+						</button>
+					</div>
+				</section>
+
+
+				<section class="mob_menu">
+					<div class="scroll">
+						<div class="menu_label">Меню</div>
+
+						<nav class="menu">
+							<a href="/">
+								<span>Главная</span>
+								<svg class="icon"><use href="images/sprite.svg#ic_arrow_down"></use></svg>
+							</a>
+
+							<a href="/">
+								<span>Наш салон</span>
+								<svg class="icon"><use href="images/sprite.svg#ic_arrow_down"></use></svg>
+							</a>
+
+							<a href="/">
+								<span>RSL-массаж</span>
+								<svg class="icon"><use href="images/sprite.svg#ic_arrow_down"></use></svg>
+							</a>
+
+							<a href="/">
+								<span>Лицензии</span>
+								<svg class="icon"><use href="images/sprite.svg#ic_arrow_down"></use></svg>
+							</a>
+
+							<a href="/">
+								<span>Цены</span>
+								<svg class="icon"><use href="images/sprite.svg#ic_arrow_down"></use></svg>
+							</a>
+
+							<a href="/">
+								<span>Оборудование</span>
+								<svg class="icon"><use href="images/sprite.svg#ic_arrow_down"></use></svg>
+							</a>
+
+							<a href="/">
+								<span>Блог</span>
+								<svg class="icon"><use href="images/sprite.svg#ic_arrow_down"></use></svg>
+							</a>
+
+							<a href="/">
+								<span>Контакты</span>
+								<svg class="icon"><use href="images/sprite.svg#ic_arrow_down"></use></svg>
+							</a>
+						</nav>
+
+						<div class="contacts">
+							<div class="label">Запись и консультации</div>
+
+							<a href="tel:+74959987181" class="phone">+7 (495) 998-71-81</a>
+
+							<div class="time">10:00–22:00, без выходных</div>
+
+							<button class="order_btn arrow_btn">
+								<span>Запись на процедуру</span>
+
+								<svg class="icon"><use href="images/sprite.svg#ic_arrow_right"></use></svg>
+							</button>
+
+							<div class="messengers">
+								<a href="/" target="_blank" rel="noopener nofollow">
+									<svg class="icon"><use href="images/sprite.svg#ic_telegram"></use></svg>
+
+									<span>Telegram</span>
+								</a>
+
+								<a href="/" target="_blank" rel="noopener nofollow">
+									<svg class="icon"><use href="images/sprite.svg#ic_max"></use></svg>
+
+									<span>Max</span>
+								</a>
+							</div>
+						</div>
+					</div>
+				</section>
+
+
 				<section class="first_section">
 					<div class="data_wrap">
 						<div class="data">
@@ -120,11 +222,19 @@
 						</div>
 
 						<picture class="bg">
+							<source media="(max-width: 767px)" srcset="images/tmp/first_section_bg_mob.webp">
+
 							<img src="images/tmp/first_section_bg.webp" alt="" fetchpriority="high" class="cover">
 						</picture>
 					</div>
 
 					<div class="cont grid_row">
+						<button class="order_btn arrow_btn size_l">
+							<span>Запись на процедуру</span>
+
+							<svg class="icon"><use href="images/sprite.svg#ic_arrow_right"></use></svg>
+						</button>
+
 						<div class="card course">
 							<div class="label">Курс состоит из</div>
 
@@ -172,7 +282,7 @@
 				</section>
 
 
-				<section class="block bg_light radius_top prices">
+				<section class="block bg_light radius_top prices tabs_container">
 					<div class="cont">
 						<div class="block_head offset_s">
 							<h2 class="title">Прайс</h2>
@@ -182,8 +292,16 @@
 							</div>
 						</div>
 
+						<div class="tabs">
+							<button type="button" class="btn active" data-content="prices_tab1" data-level="level1">Базовые</button>
+
+							<button type="button" class="btn" data-content="prices_tab2" data-level="level1">5 сеансов</button>
+
+							<button type="button" class="btn" data-content="prices_tab3" data-level="level1">10 сеансов</button>
+						</div>
+
 						<div class="grid_row">
-							<div class="item">
+							<div class="item tab_content level1 active" id="prices_tab1">
 								<div class="head">
 									<div class="info">
 										<div class="title">Базовые цены</div>
@@ -243,7 +361,7 @@
 								</div>
 							</div>
 
-							<div class="item">
+							<div class="item tab_content level1" id="prices_tab2">
 								<div class="head">
 									<div class="info">
 										<div class="title">Цена 5 сеансов</div>
@@ -305,7 +423,7 @@
 								</div>
 							</div>
 
-							<div class="item dark">
+							<div class="item dark tab_content level1" id="prices_tab3">
 								<div class="head">
 									<div class="info">
 										<div class="title">Цена за 10 сеансов</div>
@@ -366,6 +484,10 @@
 									</div>
 								</div>
 							</div>
+						</div>
+
+						<div class="note">
+							<p>В абонементе цена за сеанс ниже: на 5 сеансов — на 15%, на 10 сеансов — на 20%</p>
 						</div>
 
 						<button class="btn" data-open-modal="prices_modal">Смотреть все цены</button>
@@ -466,91 +588,95 @@
 							</div>
 						</div>
 
-						<div class="grid_row">
-							<div class="item">
-								<div class="compare">
-									<div class="after">
-										<picture class="image">
-											<img src="images/tmp/before_after_after1.webp" alt="" loading="lazy" decoding="async" class="cover">
-										</picture>
+						<div class="swiper">
+							<div class="swiper-wrapper">
+								<div class="swiper-slide item">
+									<div class="compare">
+										<div class="after">
+											<picture class="image">
+												<img src="images/tmp/before_after_after1.webp" alt="" loading="lazy" decoding="async" class="cover">
+											</picture>
 
-										<div class="label">После</div>
+											<div class="label">После</div>
+										</div>
+
+										<div class="before">
+											<picture class="image">
+												<img src="images/tmp/before_after_before1.webp" alt="" loading="lazy" decoding="async" class="cover">
+											</picture>
+
+											<div class="label">До</div>
+										</div>
+
+										<input type="range" name="" value="50" min="0" max="100" step="0.5" class="range swiper-no-swiping">
+
+										<div class="handle">
+											<svg class="icon"><use href="images/sprite.svg#ic_compare"></use></svg>
+										</div>
 									</div>
 
-									<div class="before">
-										<picture class="image">
-											<img src="images/tmp/before_after_before1.webp" alt="" loading="lazy" decoding="async" class="cover">
-										</picture>
-
-										<div class="label">До</div>
-									</div>
-
-									<input type="range" name="" value="50" min="0" max="100" step="0.5" class="range">
-
-									<div class="handle">
-										<svg class="icon"><use href="images/sprite.svg#ic_compare"></use></svg>
-									</div>
+									<div class="title">Подмышечные впадины</div>
 								</div>
 
-								<div class="title">Подмышечные впадины</div>
-							</div>
+								<div class="swiper-slide item">
+									<div class="compare">
+										<div class="after">
+											<picture class="image">
+												<img src="images/tmp/before_after_after2.webp" alt="" loading="lazy" decoding="async" class="cover">
+											</picture>
 
-							<div class="item">
-								<div class="compare">
-									<div class="after">
-										<picture class="image">
-											<img src="images/tmp/before_after_after2.webp" alt="" loading="lazy" decoding="async" class="cover">
-										</picture>
+											<div class="label">После</div>
+										</div>
 
-										<div class="label">После</div>
+										<div class="before">
+											<picture class="image">
+												<img src="images/tmp/before_after_before2.webp" alt="" loading="lazy" decoding="async" class="cover">
+											</picture>
+
+											<div class="label">До</div>
+										</div>
+
+										<input type="range" name="" value="50" min="0" max="100" step="0.5" class="range swiper-no-swiping">
+
+										<div class="handle">
+											<svg class="icon"><use href="images/sprite.svg#ic_compare"></use></svg>
+										</div>
 									</div>
 
-									<div class="before">
-										<picture class="image">
-											<img src="images/tmp/before_after_before2.webp" alt="" loading="lazy" decoding="async" class="cover">
-										</picture>
-
-										<div class="label">До</div>
-									</div>
-
-									<input type="range" name="" value="50" min="0" max="100" step="0.5" class="range">
-
-									<div class="handle">
-										<svg class="icon"><use href="images/sprite.svg#ic_compare"></use></svg>
-									</div>
+									<div class="title">Голени</div>
 								</div>
 
-								<div class="title">Голени</div>
-							</div>
+								<div class="swiper-slide item">
+									<div class="compare">
+										<div class="after">
+											<picture class="image">
+												<img src="images/tmp/before_after_after3.webp" alt="" loading="lazy" decoding="async" class="cover">
+											</picture>
 
-							<div class="item">
-								<div class="compare">
-									<div class="after">
-										<picture class="image">
-											<img src="images/tmp/before_after_after3.webp" alt="" loading="lazy" decoding="async" class="cover">
-										</picture>
+											<div class="label">После</div>
+										</div>
 
-										<div class="label">После</div>
+										<div class="before">
+											<picture class="image">
+												<img src="images/tmp/before_after_before3.webp" alt="" loading="lazy" decoding="async" class="cover">
+											</picture>
+
+											<div class="label">До</div>
+										</div>
+
+										<input type="range" name="" value="50" min="0" max="100" step="0.5" class="range swiper-no-swiping">
+
+										<div class="handle">
+											<svg class="icon"><use href="images/sprite.svg#ic_compare"></use></svg>
+										</div>
 									</div>
 
-									<div class="before">
-										<picture class="image">
-											<img src="images/tmp/before_after_before3.webp" alt="" loading="lazy" decoding="async" class="cover">
-										</picture>
-
-										<div class="label">До</div>
-									</div>
-
-									<input type="range" name="" value="50" min="0" max="100" step="0.5" class="range">
-
-									<div class="handle">
-										<svg class="icon"><use href="images/sprite.svg#ic_compare"></use></svg>
-									</div>
+									<div class="title">Руки</div>
 								</div>
-
-								<div class="title">Руки</div>
 							</div>
 						</div>
+
+						<div class="swiper-pagination"></div>
 					</div>
 				</section>
 
@@ -644,6 +770,8 @@
 							</div>
 
 							<picture class="image">
+								<source media="(max-width: 1023px)" srcset="images/tmp/faq_img_mob.webp">
+
 								<img src="images/tmp/faq_img.webp" alt="" loading="lazy" decoding="async" class="cover">
 							</picture>
 						</div>
@@ -987,6 +1115,12 @@
 								<p>Только для 20 наших дорогих клиентов, которые первыми запишутся на лазерную эпиляцию</p>
 							</div>
 
+							<div class="discount">
+								<div class="value">−20%</div>
+
+								<div class="label">первым 20 клиентам</div>
+							</div>
+
 							<button class="order_btn arrow_btn size_l">
 								<span>Записаться со скидкой 20%</span>
 
@@ -1070,43 +1204,47 @@
 							<a href="/" class="all_link">Перейти в блог</a>
 						</div>
 
-						<div class="grid_row">
-							<a href="/" class="item">
-								<picture class="image">
-									<img src="images/tmp/blog_img1.webp" alt="" loading="lazy" decoding="async" class="cover">
-								</picture>
+						<div class="swiper">
+							<div class="swiper-wrapper">
+								<a href="/" class="swiper-slide item">
+									<picture class="image">
+										<img src="images/tmp/blog_img1.webp" alt="" loading="lazy" decoding="async" class="cover">
+									</picture>
 
-								<div class="info">
-									<div class="date">10 декабря 2026</div>
+									<div class="info">
+										<div class="date">10 декабря 2026</div>
 
-									<div class="title">Лазерная эпиляция носа и ушей: нужна ли она и безопасно ли</div>
-								</div>
-							</a>
+										<div class="title">Лазерная эпиляция носа и ушей: нужна ли она и безопасно ли</div>
+									</div>
+								</a>
 
-							<a href="/" class="item">
-								<picture class="image">
-									<img src="images/tmp/blog_img2.webp" alt="" loading="lazy" decoding="async" class="cover">
-								</picture>
+								<a href="/" class="swiper-slide item">
+									<picture class="image">
+										<img src="images/tmp/blog_img2.webp" alt="" loading="lazy" decoding="async" class="cover">
+									</picture>
 
-								<div class="info">
-									<div class="date">8 декабря 2026</div>
+									<div class="info">
+										<div class="date">8 декабря 2026</div>
 
-									<div class="title">Эпиляция интимной зоны глубокое бикини: деликатные вопросы и честные ответы</div>
-								</div>
-							</a>
+										<div class="title">Эпиляция интимной зоны глубокое бикини: деликатные вопросы и честные ответы</div>
+									</div>
+								</a>
 
-							<a href="/" class="item">
-								<picture class="image">
-									<img src="images/tmp/blog_img3.webp" alt="" loading="lazy" decoding="async" class="cover">
-								</picture>
+								<a href="/" class="swiper-slide item">
+									<picture class="image">
+										<img src="images/tmp/blog_img3.webp" alt="" loading="lazy" decoding="async" class="cover">
+									</picture>
 
-								<div class="info">
-									<div class="date">2 декабря 2026</div>
+									<div class="info">
+										<div class="date">2 декабря 2026</div>
 
-									<div class="title">Аллергия на лазерную эпиляцию: бывает ли она и как проявляется</div>
-								</div>
-							</a>
+										<div class="title">Аллергия на лазерную эпиляцию: бывает ли она и как проявляется</div>
+									</div>
+								</a>
+							</div>
 						</div>
+
+						<div class="swiper-pagination"></div>
 					</div>
 				</section>
 			</div>
@@ -1544,11 +1682,14 @@
 
 		<!-- Connecting javascript files -->
 		<script src="js/functions.js"></script>
+		<script src="js/swiper-bundle.min.js"></script>
 		<script src="js/fancybox.js"></script>
 		<script src="js/fancybox.ru_RU.js"></script>
 		<script src="js/scripts.js"></script>
+		<script src="js/slider-core.js"></script>
 		<script src="assets/js/blocks/before_after.js"></script>
 		<script src="assets/js/blocks/how_to_get.js"></script>
 		<script src="assets/js/blocks/seo_text.js"></script>
+		<script src="assets/js/blocks/blog.js"></script>
 	</body>
 </html>

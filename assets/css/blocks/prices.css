@@ -3,6 +3,13 @@
 ------------*/
 .prices
 {
+    .tabs,
+    .note
+    {
+        display: none;
+    }
+
+
     .item
     {
         padding-block: var(--block_padding_s);
@@ -32,7 +39,7 @@
 
         .desc
         {
-            margin-top: 4px;
+            margin-top: var(--inner_gap_xxxs);
 
             font-size: var(--font_size_s);
 
@@ -154,6 +161,188 @@
                 color: var(--primary_color);
                 border-color: var(--primary_color);
             }
+        }
+    }
+}
+
+
+
+@media print,
+(max-width: 1439px)
+{
+    .prices
+    {
+        .btn
+        {
+            height: 56px;
+
+            font-size: var(--font_size);
+        }
+    }
+}
+
+
+
+@media print,
+(max-width: 1279px)
+{
+    .prices
+    {
+        .grid_row
+        {
+            --gap_x: var(--inner_gap_s);
+        }
+
+
+        .item
+        {
+            padding-inline: var(--inner_gap_l);
+
+            border-radius: var(--border_radius_28);
+
+
+            .title
+            {
+                font-size: var(--font_size_xl);
+                letter-spacing: -.5px;
+            }
+
+
+            .discount
+            {
+                padding-inline: var(--inner_gap_10);
+
+                font-size: var(--font_size_13);
+            }
+
+
+            .list
+            {
+                margin-top: var(--block_padding);
+            }
+
+
+            .line
+            {
+                gap: var(--inner_gap_xs);
+
+                font-size: var(--font_size_15);
+            }
+        }
+    }
+}
+
+
+
+@media print,
+(max-width: 1023px)
+{
+    .prices
+    {
+        .tabs
+        {
+            display: flex;
+
+            height: 52px;
+            margin-bottom: var(--inner_gap_s);
+            padding: var(--inner_gap_xxxs);
+
+            border-radius: var(--border_radius_max);
+            background: var(--bg_light_grey);
+
+
+            .btn
+            {
+                flex: 1;
+
+                width: auto;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+
+                font-size: var(--font_size_s);
+
+                transition: color .2s linear, background .2s linear;
+
+                border: none;
+
+
+                &.active
+                {
+                    color: var(--light_color);
+                    background: var(--dark_color);
+                }
+            }
+        }
+
+
+        .grid_row
+        {
+            --items_per_line: 1;
+        }
+
+
+        .tab_content
+        {
+            display: none;
+
+
+            &.active
+            {
+                display: block;
+            }
+        }
+
+
+        .note
+        {
+            display: block;
+
+            margin-top: var(--inner_gap_14);
+
+            font-size: var(--font_size_13);
+            line-height: 146%;
+
+            color: var(--grey_color);
+        }
+
+
+        .btn
+        {
+            margin-top: var(--inner_gap);
+        }
+    }
+}
+
+
+
+@media (max-width: 767px)
+{
+    .prices
+    {
+        .item
+        {
+            padding-block: var(--inner_gap_22);
+
+            border-radius: var(--border_radius);
+
+
+            .desc
+            {
+                font-size: var(--font_size_13);
+            }
+
+
+            .list
+            {
+                margin-top: 30px;
+            }
+        }
+
+
+        .btn
+        {
+            width: 100%;
         }
     }
 }

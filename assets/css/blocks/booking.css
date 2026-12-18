@@ -77,6 +77,39 @@
     }
 
 
+    .discount
+    {
+        display: none;
+        align-content: center;
+        align-items: center;
+        gap: var(--inner_gap_l);
+
+        height: 64px;
+        margin-top: var(--inner_gap_s);
+        padding-inline: var(--inner_gap_s);
+
+        border-radius: var(--border_radius_18);
+        background: var(--bg_light_grey);
+
+
+        .value
+        {
+            font-size: var(--font_size_title_xl);
+            font-weight: 600;
+            line-height: 100%;
+            letter-spacing: -1.5px;
+        }
+
+
+        .label
+        {
+            font-size: var(--font_size_13);
+
+            color: var(--text_color);
+        }
+    }
+
+
     .messengers
     {
         display: flex;
@@ -192,5 +225,213 @@
         pointer-events: none;
 
         border-radius: inherit;
+    }
+}
+
+
+
+@media print,
+(max-width: 1439px)
+{
+    .booking
+    {
+        .data_wrap
+        {
+            min-height: 630px;
+        }
+    }
+}
+
+
+
+@media print,
+(max-width: 1279px)
+{
+    .booking
+    {
+        .data_wrap
+        {
+            min-height: 560px;
+        }
+
+
+        .data
+        {
+            width: 500px;
+
+
+            .desc
+            {
+                margin-top: var(--inner_gap_s);
+            }
+        }
+
+
+        .messengers
+        {
+            margin-top: var(--block_padding);
+
+
+            .label
+            {
+                width: 100%;
+                margin-right: 0;
+            }
+        }
+    }
+}
+
+
+
+@media print,
+(max-width: 1023px)
+{
+    .booking
+    {
+        .data_wrap
+        {
+            padding-inline: var(--block_padding_s);
+        }
+
+
+        .data
+        {
+            width: 400px;
+            padding: var(--block_padding_s);
+
+
+            .title
+            {
+                font-size: var(--font_size_title_s);
+            }
+
+
+            .desc
+            {
+                font-size: var(--font_size_15);
+            }
+
+
+            .order_btn
+            {
+                width: 100%;
+                margin-top: var(--inner_gap_s);
+
+                font-size: var(--font_size_15);
+            }
+        }
+
+
+        .discount
+        {
+            display: flex;
+        }
+
+
+        .messengers
+        {
+            margin-top: var(--inner_gap_s);
+            padding-top: var(--inner_gap_s);
+        }
+
+
+        .info
+        {
+            display: none;
+        }
+
+
+        .bg
+        {
+            img
+            {
+                object-position: 42% 50%;
+            }
+        }
+    }
+}
+
+
+
+@media (max-width: 767px)
+{
+    .booking
+    {
+        padding-bottom: var(--block_padding_l);
+        padding-inline: var(--inner_gap_xxs);
+
+
+        .data_wrap
+        {
+            align-items: stretch;
+            flex-direction: column;
+            gap: var(--inner_gap_xs);
+
+            min-height: 0;
+            padding-block: var(--inner_gap_xs) 0;
+            padding-inline: var(--inner_gap_xs);
+
+            background: linear-gradient(180deg, #cfc8ea 0%, #cbc3e8 100%);
+        }
+
+
+        .data
+        {
+            width: 100%;
+            padding-block: var(--inner_gap_xl) var(--inner_gap);
+            padding-inline: var(--inner_gap);
+
+            border-radius: var(--border_radius_26);
+            box-shadow: var(--box_shadow_m);
+
+
+            .title
+            {
+                font-size: var(--font_size_title_xs);
+                line-height: 115%;
+                letter-spacing: -1px;
+            }
+
+
+            .desc
+            {
+                margin-top: var(--inner_gap_xs);
+
+                font-size: var(--font_size_s);
+                line-height: 143%;
+            }
+        }
+
+
+        .messengers
+        {
+            .label
+            {
+                font-size: var(--font_size_s);
+            }
+
+
+            .link
+            {
+                height: 46px;
+            }
+        }
+
+
+        .bg
+        {
+            position: relative;
+
+            height: 440px;
+            margin-inline: calc(var(--inner_gap_xs) * -1);
+
+            border-radius: 0 0 var(--border_radius_xl) var(--border_radius_xl);
+
+
+            img
+            {
+                object-position: 77% 50%;
+            }
+        }
     }
 }

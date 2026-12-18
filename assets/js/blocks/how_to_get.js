@@ -18,15 +18,17 @@ document.addEventListener('DOMContentLoaded', () => {
 			suppressMapOpenBlock: true
 		})
 
-		// The marker is centered in the part of the map not covered by the card
-		map.margin.addArea({
-			top: 0,
-			left: 0,
-			width: info.offsetLeft + info.offsetWidth,
-			height: '100%'
-		})
+		// The marker is centered in the part of the map not covered by the card (on narrow screens the card is above the map)
+		if (getComputedStyle(mapEl).position === 'absolute') {
+			map.margin.addArea({
+				top: 0,
+				left: 0,
+				width: info.offsetLeft + info.offsetWidth,
+				height: '100%'
+			})
 
-		map.setCenter(coords, zoom, { useMapMargin: true })
+			map.setCenter(coords, zoom, { useMapMargin: true })
+		}
 
 		// Custom marker
 		const MarkerLayout = ymaps.templateLayoutFactory.createClass(`

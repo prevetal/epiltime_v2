@@ -3,11 +3,11 @@ const initAdaptiveViewport = () => {
 	const viewportMeta = document.querySelector('meta[name="viewport"]')
 	if (!viewportMeta) return
 
-	const mqDeviceNarrow = window.matchMedia('(max-device-width: 374px)')
+	const mqDeviceNarrow = window.matchMedia('(max-device-width: 389px)')
 
 	const apply = () => {
 		mqDeviceNarrow.matches
-			? viewportMeta.setAttribute('content', 'width=375, user-scalable=no')
+			? viewportMeta.setAttribute('content', 'width=390, user-scalable=no')
 			: viewportMeta.setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=1')
 	}
 
@@ -18,6 +18,23 @@ const initAdaptiveViewport = () => {
 
 
 const is_touch_device = () => window.matchMedia('(hover: none)').matches
+
+
+// Scrollbar width: keeps the page in place while its scrollbar is hidden
+const setScrollWidth = () => document.documentElement.style.setProperty('--scroll_width', window.innerWidth - document.documentElement.clientWidth + 'px')
+
+
+// Mob. menu
+const toggleMobMenu = open => {
+	const menu = document.querySelector('.mob_menu'),
+		btn = document.querySelector('.mob_menu_btn')
+
+	if (open) setScrollWidth()
+
+	menu.classList.toggle('show', open)
+	btn.classList.toggle('active', open)
+	btn.setAttribute('aria-expanded', open)
+}
 
 
 // Loading a script once (repeated calls return the same Promise)
@@ -129,6 +146,17 @@ const slideUp = (el, duration = 300) => {
 		{ ...from, overflow: 'hidden', boxSizing: 'border-box' },
 		{ ...BOX_ZERO, overflow: 'hidden', boxSizing: 'border-box' }
 	], duration, false)
+}
+
+
+// Tabs: activates the button and its content within the same level
+const openTab = btn => {
+	const container = btn.closest('.tabs_container'),
+		{ level, content } = btn.dataset
+
+	container.querySelectorAll(`.tabs .btn[data-level="${level}"]`).forEach(el => el.classList.toggle('active', el === btn))
+
+	container.querySelectorAll(`.tab_content.${level}`).forEach(el => el.classList.toggle('active', el.id === content))
 }
 
 

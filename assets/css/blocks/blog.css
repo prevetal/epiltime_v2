@@ -3,10 +3,27 @@
 ----------*/
 .blog
 {
+    .swiper
+    {
+        --spaceBetween: var(--inner_gap);
+
+
+        &:not(.swiper-initialized)
+        {
+            .swiper-wrapper
+            {
+                gap: var(--spaceBetween);
+            }
+        }
+    }
+
+
     .item
     {
         display: block;
 
+        width: calc((100% - var(--spaceBetween) * 2) / 3);
+        height: auto;
         padding: var(--inner_gap_xs);
 
         text-decoration: none;
@@ -62,6 +79,124 @@
                 {
                     color: var(--primary_color);
                 }
+            }
+        }
+    }
+}
+
+
+
+@media print,
+(max-width: 1279px)
+{
+    .blog
+    {
+        .item
+        {
+            .title
+            {
+                font-size: var(--font_size_17);
+            }
+        }
+    }
+}
+
+
+
+@media print,
+(max-width: 1023px)
+{
+    .blog
+    {
+        .swiper
+        {
+            overflow: visible;
+        }
+
+
+        .item
+        {
+            width: calc((100% - var(--spaceBetween)) / 2);
+        }
+    }
+}
+
+
+
+@media (max-width: 767px)
+{
+    .blog
+    {
+        .cont
+        {
+            display: flex;
+            flex-direction: column;
+        }
+
+
+        .block_head
+        {
+            display: contents;
+
+
+            .title
+            {
+                margin-bottom: var(--block_head_offset);
+            }
+
+
+            .all_link
+            {
+                order: 2;
+
+                margin-top: var(--inner_gap);
+            }
+        }
+
+
+        .swiper
+        {
+            --spaceBetween: var(--inner_gap_xs);
+            width: 100%;
+        }
+
+
+        .swiper-pagination
+        {
+            margin-top: var(--inner_gap_s);
+        }
+
+
+        .item
+        {
+            width: 300px;
+            padding: var(--inner_gap_10);
+
+            border-radius: var(--border_radius);
+
+
+            .image
+            {
+                border-radius: var(--border_radius_18);
+            }
+
+
+            .info
+            {
+                padding-block: var(--inner_gap_s) var(--inner_gap_xs);
+                padding-inline: var(--inner_gap_10);
+            }
+
+
+            .date
+            {
+                font-size: var(--font_size_13);
+            }
+
+
+            .title
+            {
+                margin-top: 6px;
             }
         }
     }

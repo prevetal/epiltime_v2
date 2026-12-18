@@ -1,0 +1,44 @@
+.swiper-pagination
+{
+    position: relative;
+
+    display: flex;
+    align-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    margin-top: var(--inner_gap_l);
+
+    pointer-events: none;
+
+    --swiper-pagination-bottom: 0;
+    --swiper-pagination-bullet-inactive-color: var(--border_color_strong);
+    --swiper-pagination-bullet-active-color: var(--primary_color);
+
+
+    &.swiper-pagination-lock
+    {
+        display: none;
+    }
+
+
+    .swiper-pagination-bullet
+    {
+        transition: width .2s linear, background .2s linear;
+        pointer-events: auto;
+
+        --swiper-pagination-bullet-height: 8px;
+        --swiper-pagination-bullet-width: 8px;
+        --swiper-pagination-bullet-inactive-opacity: 1;
+        --swiper-pagination-bullet-border-radius: 4px;
+
+
+        &.active
+        {
+            width: 28px;
+
+            background: var(--swiper-pagination-bullet-active-color);
+        }
+    }
+}

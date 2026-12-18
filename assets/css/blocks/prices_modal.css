@@ -143,3 +143,158 @@
         background: var(--bg_light_grey);
     }
 }
+
+
+
+@media print,
+(max-width: 1279px)
+{
+    .prices_modal
+    {
+        table
+        {
+            width: calc(50% - var(--block_padding_s) / 2);
+        }
+
+
+        thead
+        {
+            th
+            {
+                width: 70px;
+
+
+                &:last-child
+                {
+                    width: 92px;
+                }
+            }
+        }
+    }
+}
+
+
+
+@media print,
+(max-width: 1023px)
+{
+    .prices_modal
+    {
+        table
+        {
+            width: 100%;
+
+
+            & + table
+            {
+                margin-top: calc(var(--block_padding_s) * -1);
+
+
+                thead
+                {
+                    th,
+                    th:first-child
+                    {
+                        padding-block: 0;
+
+                        font-size: 0;
+                        line-height: 0;
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+
+@media (max-width: 767px)
+{
+    .prices_modal
+    {
+        .tables
+        {
+            margin-top: var(--inner_gap_18);
+            margin-inline: calc(var(--inner_gap_xxs) * -1);
+        }
+
+
+        table
+        {
+            font-size: var(--font_size_s);
+            line-height: 129%;
+        }
+
+
+        thead
+        {
+            th
+            {
+                width: 70px;
+                padding-block: var(--inner_gap_xs);
+
+                font-size: var(--font_size_11);
+
+
+                &:first-child
+                {
+                    padding-left: var(--inner_gap_xxs);
+
+                    font-size: var(--font_size_xs);
+                }
+
+
+                &:nth-child(2)
+                {
+                    width: 50px;
+                }
+
+
+                &:last-child
+                {
+                    width: 78px;
+                    padding-right: var(--inner_gap_xxs);
+                }
+            }
+        }
+
+
+        tbody
+        {
+            th
+            {
+                padding-block: var(--inner_gap) var(--inner_gap_xs);
+                padding-inline: var(--inner_gap_xxs);
+            }
+
+
+            td
+            {
+                padding-block: 9px var(--inner_gap_xxs);
+
+
+                &:first-child
+                {
+                    padding-left: var(--inner_gap_xxs);
+                }
+
+
+                &:last-child
+                {
+                    padding-right: var(--inner_gap_xxs);
+                }
+            }
+        }
+
+
+        .note
+        {
+            margin-top: var(--inner_gap);
+            padding-block: 13px;
+            padding-inline: var(--inner_gap_s);
+
+            font-size: var(--font_size_13);
+            line-height: 146%;
+        }
+    }
+}

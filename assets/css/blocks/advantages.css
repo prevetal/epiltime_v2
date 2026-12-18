@@ -61,7 +61,7 @@
         {
             flex: 1;
 
-            padding-block: 4px;
+            padding-block: var(--inner_gap_xxxs);
             padding-left: var(--inner_gap_14);
 
             white-space: nowrap;
@@ -144,6 +144,179 @@
             line-height: 150%;
 
             color: var(--text_color);
+        }
+    }
+}
+
+
+
+@media print,
+(max-width: 1279px)
+{
+    .advantages
+    {
+        .data
+        {
+            gap: var(--block_padding);
+        }
+
+
+        .image_wrap
+        {
+            width: 460px;
+
+
+            .image
+            {
+                aspect-ratio: 460 / 560;
+            }
+        }
+
+
+        .info
+        {
+            flex-wrap: wrap;
+
+            padding-block: var(--inner_gap_s);
+            padding-inline: var(--inner_gap);
+
+
+            .item
+            {
+                flex: none;
+
+                width: 50%;
+                padding-block: 0 var(--inner_gap_10);
+                padding-left: 0;
+
+
+                & + .item
+                {
+                    border-left: none;
+                }
+
+
+                &:nth-child(2n)
+                {
+                    padding-left: var(--inner_gap_xs);
+
+                    border-left: 1px solid var(--border_color);
+                }
+
+
+                &:nth-child(n + 3)
+                {
+                    padding-block: var(--inner_gap_10) 0;
+
+                    border-top: 1px solid var(--border_color);
+                }
+            }
+        }
+
+
+        .grid_row
+        {
+            --gap_y: var(--block_padding_l);
+        }
+    }
+}
+
+
+
+@media print,
+(max-width: 1023px)
+{
+    .advantages
+    {
+        .data
+        {
+            flex-direction: column;
+        }
+
+
+        .image_wrap
+        {
+            width: 100%;
+
+
+            .image
+            {
+                aspect-ratio: 720 / 420;
+            }
+        }
+
+
+        .grid_row
+        {
+            flex: none;
+
+            width: 100%;
+        }
+    }
+}
+
+
+
+@media (max-width: 767px)
+{
+    .advantages
+    {
+        .image_wrap
+        {
+            .image
+            {
+                border-radius: var(--border_radius_26);
+
+                aspect-ratio: 358 / 300;
+            }
+        }
+
+
+        .info
+        {
+            position: relative;
+            inset: auto;
+
+            margin-top: var(--inner_gap_xs);
+            padding-block: var(--inner_gap);
+
+            border-radius: var(--border_radius_22);
+            background: var(--bg_light);
+
+
+            .label
+            {
+                margin-top: var(--inner_gap_xxxs);
+            }
+        }
+
+
+        .grid_row
+        {
+            --items_per_line: 1;
+            --gap_y: 28px;
+
+
+            .item
+            {
+                padding-top: var(--inner_gap_s);
+            }
+
+
+            .title
+            {
+                font-size: var(--font_size_19);
+                line-height: 126%;
+                letter-spacing: -.3px;
+            }
+
+
+            .desc
+            {
+                margin-top: var(--inner_gap_xxs);
+
+                font-size: var(--font_size_s);
+            }
         }
     }
 }

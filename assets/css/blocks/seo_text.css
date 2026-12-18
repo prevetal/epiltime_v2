@@ -135,3 +135,66 @@
         }
     }
 }
+
+
+
+@media print,
+(max-width: 1279px)
+{
+    .seo_text
+    {
+        .spoiler_btn
+        {
+            height: 48px;
+        }
+    }
+}
+
+
+
+@media print,
+(max-width: 1023px)
+{
+    .seo_text
+    {
+        .text_block
+        {
+            height: 430px;
+
+
+            .grid_row
+            {
+                --items_per_line: 1;
+            }
+        }
+    }
+}
+
+
+
+@media (max-width: 767px)
+{
+    .seo_text
+    {
+        .text_block
+        {
+            height: 692px;
+
+            font-size: var(--font_size_s);
+            line-height: 157%;
+
+
+            &::after
+            {
+                height: 70px;
+            }
+        }
+
+
+        .spoiler_btn
+        {
+            margin-top: var(--inner_gap_xs);
+            padding-inline: var(--inner_gap_22);
+        }
+    }
+}

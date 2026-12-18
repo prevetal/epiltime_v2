@@ -12,8 +12,27 @@
     }
 
 
+    .swiper
+    {
+        --spaceBetween: var(--inner_gap);
+
+
+        &:not(.swiper-initialized)
+        {
+            .swiper-wrapper
+            {
+                gap: var(--spaceBetween);
+            }
+        }
+    }
+
+
     .item
     {
+        width: calc((100% - var(--spaceBetween) * 2) / 3);
+        height: auto;
+
+
         .title
         {
             margin-top: var(--inner_gap);
@@ -184,6 +203,148 @@
                 box-shadow: 0 6px 16px rgba(58, 69, 102, .2);
 
                 aspect-ratio: 1 / 1;
+            }
+        }
+    }
+}
+
+
+
+@media print,
+(max-width: 1279px)
+{
+    .before_after
+    {
+        .block_head
+        {
+            .desc
+            {
+                width: 400px;
+            }
+        }
+
+
+        .item
+        {
+            .title
+            {
+                margin-top: var(--inner_gap_xs);
+
+                font-size: var(--font_size_l);
+            }
+        }
+    }
+}
+
+
+
+@media print,
+(max-width: 1023px)
+{
+    .before_after
+    {
+        .swiper
+        {
+            overflow: visible;
+        }
+
+
+        .item
+        {
+            width: calc((100% - var(--spaceBetween)) / 2);
+        }
+
+
+        .compare
+        {
+            .range
+            {
+                pointer-events: none;
+
+
+                &::-webkit-slider-thumb
+                {
+                    pointer-events: auto;
+                }
+
+
+                &::-moz-range-thumb
+                {
+                    pointer-events: auto;
+                }
+            }
+        }
+    }
+}
+
+
+
+@media (max-width: 767px)
+{
+    .before_after
+    {
+        .block_head
+        {
+            .desc
+            {
+                width: 100%;
+            }
+        }
+
+
+        .swiper
+        {
+            --spaceBetween: var(--inner_gap_xs);
+        }
+
+
+        .item
+        {
+            width: 318px;
+
+
+            .title
+            {
+                margin-top: var(--inner_gap_14);
+
+                font-size: var(--font_size_17);
+            }
+        }
+
+
+        .compare
+        {
+            border-radius: var(--border_radius_26);
+
+            --handle_size: 44px;
+            aspect-ratio: 318 / 380;
+
+
+            .label
+            {
+                top: var(--inner_gap_14);
+
+                padding-inline: var(--inner_gap_xs);
+
+                font-size: var(--font_size_xs);
+            }
+
+
+            .before
+            {
+                .label
+                {
+                    left: var(--inner_gap_14);
+                }
+            }
+
+
+            .after
+            {
+                .label
+                {
+                    right: var(--inner_gap_14);
+                }
             }
         }
     }
